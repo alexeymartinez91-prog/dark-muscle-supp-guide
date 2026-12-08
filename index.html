@@ -170,7 +170,6 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
       <a href="#comparador">Comparador</a>
       <a href="#calculadora">Calculadora</a>
       <a href="#favoritos" id="navFav">Favoritos<span class="fav-count" id="favCount">0</span></a>
-      <a href="#descargar">Descargar</a>
     </div>
   </div>
 </nav>
@@ -183,7 +182,6 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
     <div class="hero-cta">
       <a class="btn" href="http://zumu.be/alexeymb" target="_blank" rel="noopener sponsored">Comprar en Zumub</a>
       <a class="btn ghost" href="#catalogo">Ver el catálogo</a>
-      <button class="btn ghost" id="heroDownload" type="button">⬇ Descargar la guía</button>
     </div>
   </div>
 </header>
@@ -364,22 +362,6 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
     </div>
   </section>
 
-  <!-- DESCARGAR -->
-  <section id="descargar">
-    <div class="sec-head">
-      <h2>Guárdala en tu <span>móvil</span></h2>
-      <div class="rule"></div>
-    </div>
-    <div class="dl-box">
-      <h3>Versión descargable</h3>
-      <p>Descarga esta guía como un único archivo HTML, con las fotos incrustadas, para guardarla en tu móvil y abrirla sin conexión. Los botones de compra seguirán necesitando conexión para abrir Zumub.</p>
-      <p style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn" id="dlBtn" type="button">⬇ Descargar la guía (HTML)</button>
-      </p>
-      <p class="dl-status" id="dlStatus" role="status"></p>
-      <p style="margin-bottom:0">En el móvil: abre el archivo descargado y, si quieres tenerla como una app, usa «Compartir → Añadir a pantalla de inicio». Los favoritos y la comparación funcionan durante la sesión en la que tengas la guía abierta.</p>
-    </div>
-  </section>
 
   <!-- REFERENCIAS -->
   <section id="referencias">
@@ -699,49 +681,6 @@ document.getElementById("favToggle").addEventListener("click", function(){
 document.getElementById("clearCompare").addEventListener("click", function(){ compare=[]; syncButtons(); renderCompare(); });
 document.getElementById("calcTable").addEventListener("input", updateCalc);
 document.getElementById("calcTable").addEventListener("change", updateCalc);
-
-/* DESCARGA: genera un único HTML autónomo con las imágenes incrustadas.
-   Las fotos se incrustan también en los datos de productos del script,
-   porque al abrir el archivo exportado las fichas se vuelven a renderizar
-   desde esos datos: sin esto, buscarían la carpeta assets/ y se perderían. */
-function downloadGuide(btn){
-  var status = document.getElementById("dlStatus");
-  status.textContent = "Preparando la descarga…";
-  var clone = document.documentElement.cloneNode(true);
-  var imgs = clone.querySelectorAll("img");
-  var paths = {};
-  for(var i=0;i<imgs.length;i++){
-    var s = imgs[i].getAttribute("src");
-    if(s && s.indexOf("assets/")===0) paths[s]=true;
-  }
-  for(var j=0;j<PRODUCTS.length;j++){
-    if(PRODUCTS[j].img && PRODUCTS[j].img.indexOf("assets/")===0) paths[PRODUCTS[j].img]=true;
-  }
-  var dataMap = {};
-  var jobs = Object.keys(paths).map(function(path){
-    return fetch(path).then(function(r){ return r.blob(); }).then(function(b){
-      return new Promise(function(res){ var fr=new FileReader(); fr.onload=function(){ dataMap[path]=fr.result; res(); }; fr.onerror=res; fr.readAsDataURL(b); });
-    }).catch(function(){});
-  });
-  Promise.all(jobs).then(function(){
-    for(var i=0;i<imgs.length;i++){
-      var src = imgs[i].getAttribute("src");
-      if(dataMap[src]) imgs[i].setAttribute("src", dataMap[src]);
-    }
-    var html = "<!doctype html>\n" + clone.outerHTML;
-    var keys = Object.keys(dataMap);
-    for(var k=0;k<keys.length;k++){ html = html.split(keys[k]).join(dataMap[keys[k]]); }
-    var blob = new Blob([html], {type:"text/html"});
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "dark-muscle-supplement-guide.html";
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-    status.textContent = "Descarga iniciada: dark-muscle-supplement-guide.html";
-  }).catch(function(){ status.textContent = "No se pudo preparar la descarga en este navegador."; });
-}
-document.getElementById("dlBtn").addEventListener("click", function(){ downloadGuide(this); });
-document.getElementById("heroDownload").addEventListener("click", function(){ downloadGuide(this); });
 
 renderStack(); renderCatalog(); renderChips(); renderCompare(); renderCalc(); syncButtons();
 </script>
