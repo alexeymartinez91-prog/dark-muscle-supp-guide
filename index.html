@@ -191,7 +191,43 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
   .price{font-size:1.3rem}
   section{padding-top:40px}
 }
-@media print{ nav,.toolbar,.hero-cta,.dl-box{display:none} body{background:#fff;color:#000} }
+/* LEGAL / PRIVACIDAD / COOKIES */
+.legal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.legal-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.legal-card h3{font-size:1.25rem;margin-bottom:6px}
+.legal-card h3 span{color:var(--red2)}
+.legal-card p,.legal-card li{color:var(--mut);font-size:.93rem}
+.legal-card ul{padding-left:18px;margin:6px 0}
+.legal-body{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+.legal-body h3{font-size:1.35rem;margin:18px 0 6px}
+.legal-body h3:first-child{margin-top:0}
+.legal-body p,.legal-body li{color:var(--mut)}
+.legal-body ul{padding-left:18px}
+.legal-body a{color:#ffd97a;text-decoration:underline;text-underline-offset:3px}
+.cookie-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.cookie-row{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:13px 14px}
+.cookie-row strong{color:#fff;display:block;font-size:.98rem}
+.cookie-row span{color:var(--mut);font-size:.9rem}
+.cookie-row .ck-type{display:inline-block;margin-top:6px;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(232,179,60,.55);border-radius:999px;padding:2px 8px}
+.footer-legal{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.footer-legal a,.footer-legal button{background:var(--panel2);border:1px solid var(--line);color:var(--txt);text-decoration:none;border-radius:999px;padding:8px 13px;font-size:.86rem;font-weight:600;font-family:'Barlow';cursor:pointer;min-height:2.4rem;display:inline-flex;align-items:center}
+.footer-legal a:hover,.footer-legal button:hover{border-color:var(--red);color:#fff}
+
+/* COOKIE BANNER */
+.cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:120;background:rgba(10,10,13,.98);border-top:3px solid var(--red);box-shadow:0 -12px 34px rgba(0,0,0,.55);padding:16px 18px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cookie-banner[hidden]{display:none}
+.cookie-in{max-width:1180px;margin:0 auto;display:flex;gap:18px;align-items:flex-start;justify-content:space-between}
+.cookie-txt{max-width:760px}
+.cookie-txt h2{font-size:1.45rem;line-height:1}
+.cookie-txt h2 span{color:var(--red2)}
+.cookie-txt p{color:var(--mut);font-size:.92rem;margin:7px 0 0}
+.cookie-txt a{color:#ffd97a;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.cookie-actions{display:flex;flex-direction:column;gap:8px;min-width:210px}
+.cookie-actions .btn{justify-content:center;text-align:center}
+.cookie-actions .btn.ghost{background:var(--panel2);border:1px solid var(--line)}
+.cookie-status{font-size:.85rem;color:var(--gold);min-height:1.2em;margin:6px 0 0}
+@media(max-width:760px){ .cookie-in{flex-direction:column} .cookie-actions{width:100%;min-width:0} }
+@media print{ nav,.toolbar,.hero-cta,.dl-box,.cookie-banner{display:none} body{background:#fff;color:#000} }
 </style>
 </head>
 <body>
@@ -207,6 +243,8 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
       <a href="#calculadora">Calculadora</a>
       <a href="#favoritos" id="navFav">Favoritos<span class="fav-count" id="favCount">0</span></a>
       <a href="#cupon" style="color:#ffd97a;font-weight:700">Cupón ALEXEYMB</a>
+      <a href="#privacidad">Privacidad</a>
+      <a href="#cookies">Cookies</a>
     </div>
   </div>
 </nav>
@@ -454,6 +492,91 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
     </div>
   </section>
 
+  <!-- PRIVACIDAD -->
+  <section id="privacidad">
+    <div class="sec-head">
+      <h2>Política de <span>privacidad</span></h2>
+      <div class="rule"></div>
+      <p>Última actualización: 8 de diciembre de 2026. Esta política explica qué pasa con tus datos cuando visitas esta guía. Es breve porque esta página recoge muy pocos datos: no tiene cuentas, ni registro, ni formularios propios.</p>
+    </div>
+    <div class="legal-grid">
+      <div class="legal-card">
+        <h3>Responsable</h3>
+        <p><strong style="color:#fff">DARK MUSCLE — Alexey</strong><br>Viana, España.<br>Contacto para privacidad y colaboraciones: mensaje directo en Instagram <a href="https://www.instagram.com/alexeymbonafau" target="_blank" rel="noopener" style="color:#ffd97a">@alexeymbonafau</a>.</p>
+      </div>
+      <div class="legal-card">
+        <h3>Sin registro <span>ni formularios</span></h3>
+        <p>En esta guía no creas una cuenta, no dejas tu nombre, email o dirección y no envías ningún formulario a un servidor de DARK MUSCLE. Favoritos, comparador y calculadora funcionan solo durante la visita que tienes abierta.</p>
+      </div>
+      <div class="legal-card">
+        <h3>Enlaces <span>salientes</span></h3>
+        <p>Los botones de compra salen de esta página y van a Zumub mediante el enlace de afiliado <strong style="color:#fff">zumu.be/alexeymb</strong>. A partir de ese clic, el tratamiento de tus datos lo hace Zumub según su propia política de privacidad.</p>
+      </div>
+    </div>
+    <div class="legal-body">
+      <h3>1. Qué datos se tratan</h3>
+      <ul>
+        <li><strong style="color:#fff">Datos que tú introduces en la página:</strong> búsqueda, filtros, favoritos, productos que comparas y cifras de la calculadora. Se usan solo en tu navegador para mostrarte el resultado en ese momento; esta guía no los envía a DARK MUSCLE.</li>
+        <li><strong style="color:#fff">Datos técnicos habituales de navegación:</strong> como en cualquier web, el servicio que aloja o sirve la página y los servicios externos que se cargan pueden registrar datos técnicos como dirección IP, navegador o fecha y hora de acceso, según sus propias políticas.</li>
+        <li><strong style="color:#fff">Datos en Zumub:</strong> si compras, te registras o aplicas el cupón ALEXEYMB en Zumub, esos datos los trata Zumub como responsable de su tienda.</li>
+      </ul>
+      <h3>2. Para qué y con qué base</h3>
+      <p>La finalidad es mostrarte la guía, que funcionen sus herramientas en tu visita y, si decides comprar, que Zumub pueda atribuir la compra al enlace de afiliado y al cupón ALEXEYMB. La base es tu propia navegación y, para las cookies no necesarias descritas abajo, tu consentimiento en el banner.</p>
+      <h3>3. Terceros que pueden intervenir</h3>
+      <ul>
+        <li><strong style="color:#fff">Zumub</strong> — tienda a la que llevan todos los botones de compra.</li>
+        <li><strong style="color:#fff">Google Fonts</strong> — tipografías Barlow y Barlow Condensed que carga esta página desde los servidores de Google.</li>
+      </ul>
+      <p>No se vende tu información personal desde esta guía y no se crean perfiles propios de usuarios.</p>
+      <h3>4. Conservación</h3>
+      <p>Esta guía no conserva una base de datos de visitantes. Los datos que traten Zumub o Google se conservan durante los plazos que indiquen sus respectivas políticas.</p>
+      <h3>5. Tus derechos</h3>
+      <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad de los datos que, en su caso, trate el responsable de cada servicio. Para lo relacionado con esta guía, escribe por mensaje directo a <a href="https://www.instagram.com/alexeymbonafau" target="_blank" rel="noopener">@alexeymbonafau</a> en Instagram indicando qué derecho quieres ejercer. Para compras, cuentas o pedidos, el responsable es Zumub y debes dirigirte a su tienda. También puedes reclamar ante la Agencia Española de Protección de Datos (AEPD).</p>
+      <h3>6. Cambios en esta política</h3>
+      <p>Si cambia cómo funciona la guía — por ejemplo, si se añade analítica o un formulario — esta política y el aviso de cookies se actualizarán antes de activar ese cambio, con su nueva fecha.</p>
+    </div>
+  </section>
+
+  <!-- COOKIES -->
+  <section id="cookies">
+    <div class="sec-head">
+      <h2>Política de <span>cookies</span></h2>
+      <div class="rule"></div>
+      <p>Última actualización: 8 de diciembre de 2026. Una cookie es un pequeño archivo que una web guarda en tu navegador. Aquí tienes, sin letra pequeña escondida, qué usa esta guía y qué puede pasar cuando sales a Zumub.</p>
+    </div>
+    <div class="legal-body">
+      <h3>Qué usa esta guía</h3>
+      <div class="cookie-list">
+        <div class="cookie-row">
+          <strong>Funcionamiento durante tu visita — sin cookie persistente propia</strong>
+          <span>Favoritos, comparador, calculadora y tu elección en el banner de cookies se mantienen solo mientras tienes la guía abierta. Al cerrarla, esa elección puede volver a pedirse en tu próxima visita.</span>
+          <span class="ck-type">Técnica · Necesaria</span>
+        </div>
+        <div class="cookie-row">
+          <strong>Google Fonts — tipografías</strong>
+          <span>Esta página carga las fuentes Barlow y Barlow Condensed desde Google Fonts. Google puede tratar datos técnicos de la petición, como tu dirección IP, según su política. No es una cookie de publicidad de DARK MUSCLE.</span>
+          <span class="ck-type">Tercero · Técnica</span>
+        </div>
+        <div class="cookie-row">
+          <strong>Zumub — solo si haces clic en Comprar</strong>
+          <span>Los botones de compra llevan a zumu.be/alexeymb. Al entrar en Zumub, esa tienda puede usar sus propias cookies — de funcionamiento, afiliación y, según tu elección allí, de analítica o marketing — para procesar el carrito, aplicar el cupón ALEXEYMB y atribuir la comisión. Esas cookies las controla Zumub, no esta guía.</span>
+          <span class="ck-type">Tercero · Al salir a Zumub</span>
+        </div>
+      </div>
+      <h3>Qué no usa esta guía</h3>
+      <ul>
+        <li>No hay analítica propia tipo Google Analytics instalada en esta página.</li>
+        <li>No hay píxeles publicitarios propios ni cookies propias de publicidad comportamental.</li>
+        <li>No hay cookies propias para recordarte entre visitas: por eso el banner puede reaparecer al volver a abrir la guía.</li>
+      </ul>
+      <h3>Tu elección</h3>
+      <p>Con el banner puedes <strong style="color:#fff">aceptar</strong> la información completa o quedarte <strong style="color:#fff">solo con lo necesario</strong> para que la guía funcione. Rechazar no bloquea la lectura de la guía ni el uso de la calculadora, el comparador o los favoritos durante tu visita. Si cambias de idea, pulsa «Configurar cookies» en el pie de página y el banner volverá a aparecer.</p>
+      <p><button class="btn small" type="button" data-open-cookies>Configurar cookies</button></p>
+      <h3>Borrar o bloquear cookies en tu navegador</h3>
+      <p>Además del banner, puedes borrar o bloquear cookies desde los ajustes de tu navegador — normalmente en Privacidad o Seguridad: en Chrome, Safari y Firefox puedes eliminar las cookies de un sitio concreto o de todos, y bloquear las de terceros. Si bloqueas las cookies de Zumub, su tienda podría no recordar tu carrito o la atribución del cupón.</p>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -471,8 +594,28 @@ footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr
       </div>
     </div>
     <p style="margin-top:18px;color:var(--dim)">© 2026 DARK MUSCLE · Compras en Zumub mediante el enlace de afiliado http://zumu.be/alexeymb · Cupón <strong style="color:#e8b33c;letter-spacing:.08em">ALEXEYMB</strong> — aplícalo al pagar en Zumub · Precios y composiciones consultados el 8 de diciembre de 2026.</p>
+    <div class="footer-legal" aria-label="Información legal">
+      <a href="#privacidad">Política de privacidad</a>
+      <a href="#cookies">Política de cookies</a>
+      <button type="button" data-open-cookies>Configurar cookies</button>
+    </div>
   </div>
 </footer>
+
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-modal="false" aria-label="Aviso de cookies" hidden>
+  <div class="cookie-in">
+    <div class="cookie-txt">
+      <h2>Cookies y <span>privacidad</span></h2>
+      <p>Esta guía funciona con lo técnico necesario durante tu visita y carga sus tipografías de Google Fonts. Si haces clic en Comprar, Zumub usará sus propias cookies en su tienda para el carrito y para atribuir el cupón <strong style="color:#fff">ALEXEYMB</strong>. Tienes el detalle en la <a href="#cookies">Política de cookies</a> y en la <a href="#privacidad">Política de privacidad</a>. Tu elección vale para esta visita abierta.</p>
+      <p class="cookie-status" id="cookieStatus" role="status"></p>
+    </div>
+    <div class="cookie-actions">
+      <button class="btn" type="button" id="cookieAccept">Aceptar</button>
+      <button class="btn ghost" type="button" id="cookieReject">Solo necesarias</button>
+      <a class="btn ghost" href="#cookies">Más información</a>
+    </div>
+  </div>
+</div>
 
 <script>
 var AFF = "http://zumu.be/alexeymb";
