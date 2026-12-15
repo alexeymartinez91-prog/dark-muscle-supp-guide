@@ -371,11 +371,13 @@ function renderProducts(){
    +'<details class="det"><summary>Qué lleva, evidencia y avisos</summary><div><b>Composición:</b> '+p.comp.join(' · ')+'<br><br><b>Para qué:</b> '+p.use+'<br><br><b>Lo que dice la ciencia:</b> '+p.ev+'<br><br><b>Cuándo tiene sentido:</b> '+p.when+'<br><br><b>Aviso:</b> '+p.warn+'</div></details>'
    +'<div class="acts"><button class="abtn add'+(inStack?' in':'')+'" data-add="'+p.id+'">'+(inStack?'En tu stack ✓':'Añadir al stack')+'</button>'
    +'<button class="abtn" data-cmp="'+p.id+'">'+(inCmp?'Comparando ✓':'Comparar')+'</button>'
-   +'<a class="abtn buy" href="'+p.url+'" target="_blank" rel="noopener sponsored">Ver en Zumub</a></div></div>';
+   +'<a class="abtn buy" href="'+p.url+'" target="_blank" rel="noopener sponsored">Ver en Zumub</a></div>'
+   +'<button class="fbtn" data-coupon="1" style="width:100%;margin-top:6px">Tu descuento: código <b style="color:#fff">ALEXEYMB</b> · tocar para copiar</button></div>';
   g.appendChild(d);
  });
  g.querySelectorAll('[data-add]').forEach(function(b){ b.onclick=function(){ toggleStack(b.getAttribute('data-add')); }; });
  g.querySelectorAll('[data-cmp]').forEach(function(b){ b.onclick=function(){ toggleCompare(b.getAttribute('data-cmp')); }; });
+ g.querySelectorAll('[data-coupon]').forEach(function(b){ b.onclick=function(){ copyCoupon(); }; });
 }
 ['q','fStage','fCat','fEv','fSort'].forEach(function(id){ document.getElementById(id).addEventListener('input',renderProducts); document.getElementById(id).addEventListener('change',renderProducts); });
 
@@ -616,10 +618,12 @@ document.getElementById('faqBox').innerHTML=FAQS.map(function(f){return '<detail
   d.innerHTML='<div class="badges"><span class="badge" style="background:var(--red);color:#fff;border-color:var(--red)">-'+Math.round((1-p.price/p.was)*100)+'%</span><span class="badge">'+p.cat+'</span></div>'
    +'<h3 style="margin:8px 0 4px">'+p.name+'</h3>'
    +'<div class="priceRow"><span class="p">'+eur(p.price)+' <s style="font-size:14px;color:var(--mut)">'+eur(p.was)+'</s></span><span class="m"><b style="color:#fff">'+eur(p.monthly)+'/mes</b></span></div>'
-   +'<div style="display:flex;gap:8px;margin-top:10px"><button class="abtn add" data-offer-add="'+p.id+'">Añadir al stack</button><a class="abtn buy" href="'+p.url+'" target="_blank" rel="noopener sponsored">Ver oferta</a></div>';
+   +'<div style="display:flex;gap:8px;margin-top:10px"><button class="abtn add" data-offer-add="'+p.id+'">Añadir al stack</button><a class="abtn buy" href="'+p.url+'" target="_blank" rel="noopener sponsored">Ver oferta</a></div>'
+   +'<button class="fbtn" data-coupon="1" style="width:100%;margin-top:6px">Tu descuento: código <b style="color:#fff">ALEXEYMB</b> · tocar para copiar</button>';
   g.appendChild(d);
  });
  g.querySelectorAll('[data-offer-add]').forEach(function(b){ b.onclick=function(){ toggleStack(b.getAttribute('data-offer-add')); }; });
+ g.querySelectorAll('[data-coupon]').forEach(function(b){ b.onclick=function(){ copyCoupon(); }; });
 })();
 
 renderProducts(); renderStack(); renderCompare(); renderCalc();
