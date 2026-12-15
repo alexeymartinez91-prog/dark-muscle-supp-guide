@@ -158,7 +158,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 40px;colo
 
 <section id="etapas"><div class="wrap">
  <h2>Las <span class="r">etapas</span></h2>
- <p class="lead">Cada etapa tiene su stack con un toque. Pulsa una tarjeta para aplicar su stack y ver el coste mensual al instante.</p>
+ <p class="lead">En cada etapa ves <b>mi stack personal</b>: los productos que yo uso, ordenados según lo que más importa en esa fase. Pulsa una tarjeta para aplicar mi stack de esa etapa y ver el coste mensual al instante.</p>
  <div class="grid g2" id="stageGrid"></div>
 </div></section>
 
@@ -290,11 +290,11 @@ var EXTRA = {
 };
 PRODUCTS.forEach(function(p){ var e=EXTRA[p.id]||{}; p.time=e.time||"comida"; p.pillar=e.pillar||"Salud"; p.tag=e.tag||""; p.monthly = p.price/p.servings*(p.usesMonth||30); p.perServing = p.price/p.servings; });
 var STAGES = [
- {id:"volumen", num:"01", name:"Volumen", desc:"Superávit y progresión: calorías fáciles, proteína cubierta y rendimiento.", stack:["creatina","whey-concentrate","crema-de-arroz","pre-entreno","omega-3"]},
- {id:"recomposicion", num:"02", name:"Recomposición corporal", desc:"Ganar músculo y perder grasa a la vez: proteína alta y constancia.", stack:["creatina","whey-isolate","pre-entreno","omega-3","magnesio-bisglicinato"]},
- {id:"definicion", num:"03", name:"Definición", desc:"Déficit sin perder músculo: proteína, energía y minerales cubiertos.", stack:["creatina","whey-isolate","pre-entreno","zinc","magnesio-bisglicinato"]},
- {id:"peak", num:"04", name:"Peak Week", desc:"Semana de competición: solo productos habituales y ya tolerados. Nada nuevo, nada extremo.", stack:["creatina","whey-isolate","crema-de-arroz","omega-3"], warn:"Peak Week es educativo: no introduzcas suplementos nuevos en los últimos días, nada de diuréticos ni manipulaciones peligrosas de agua/sodio. Ningún suplemento promete un resultado estético."},
- {id:"base", num:"05", name:"Base de todo el año", desc:"El suelo sólido: lo que tiene sentido tomes la etapa que tomes.", stack:["creatina","omega-3","vitamina-d3","magnesio-bisglicinato"]}
+ {id:"volumen", num:"01", name:"Volumen", desc:"Superávit y progresión: calorías fáciles, proteína cubierta y rendimiento.", stack:["creatina","pre-entreno","omega-3","vitamina-d3","magnesio-bisglicinato","zinc","vitamina-c"], note:"Mi stack es el mismo todo el año: en volumen lo que cambia es la comida, no los suplementos. El pre-entreno es el que más rinde en las sesiones pesadas.", extra:["whey-concentrate","crema-de-arroz"]},
+ {id:"recomposicion", num:"02", name:"Recomposición corporal", desc:"Ganar músculo y perder grasa a la vez: proteína alta y constancia.", stack:["creatina","pre-entreno","magnesio-bisglicinato","omega-3","vitamina-d3","zinc","vitamina-c"], note:"En recomposición mantengo mi stack completo y aprieto en proteína total y descanso: el magnesio de la noche y la creatina diaria son mis fijos.", extra:["whey-isolate"]},
+ {id:"definicion", num:"03", name:"Definición", desc:"Déficit sin perder músculo: proteína, energía y minerales cubiertos.", stack:["creatina","pre-entreno","zinc","magnesio-bisglicinato","omega-3","vitamina-d3","vitamina-c"], note:"En definición mi stack no cambia: el pre-entreno me da energía cuando el déficit pesa, y zinc y magnesio cubren lo que se pierde sudando.", extra:["whey-isolate"]},
+ {id:"peak", num:"04", name:"Peak Week", desc:"Semana de competición: solo productos habituales y ya tolerados. Nada nuevo, nada extremo.", stack:["creatina","omega-3","magnesio-bisglicinato"], note:"En peak week mantengo solo lo de siempre que ya tengo tolerado. Nada nuevo entra esa semana.", extra:["whey-isolate"], warn:"Peak Week es educativo: no introduzcas suplementos nuevos en los últimos días, nada de diuréticos ni manipulaciones peligrosas de agua/sodio. Ningún suplemento promete un resultado estético."},
+ {id:"base", num:"05", name:"Base de todo el año", desc:"El suelo sólido: lo que tiene sentido tomes la etapa que tomes.", stack:["creatina","omega-3","vitamina-d3","vitamina-c","zinc","magnesio-bisglicinato"], note:"Esta es mi base diaria todo el año. El pre-entreno lo dejo para los días de entreno, por eso no va en la base.", extra:["multivitamina"]}
 ];
 var PRESETS = [
  {id:"esencial", name:"Esencial", desc:"Lo mínimo con evidencia, por muy poco al mes.", stack:["creatina","vitamina-d3","omega-3"]},
@@ -319,7 +319,8 @@ STAGES.forEach(function(s){
  var cost=s.stack.reduce(function(a,id){return a+byId[id].monthly;},0);
  var names=s.stack.map(function(id){return byId[id].name;}).join(' · ');
  var d=document.createElement('div'); d.className='card stageCard';
- d.innerHTML='<div class="num">'+s.num+'</div><h3>'+s.name+'</h3><p>'+s.desc+'</p><div class="mini">Stack: <b>'+names+'</b><br>Coste aprox.: <b>'+eur(cost)+'/mes</b> · toca para aplicar</div>'+(s.warn?'<div class="warnbox">'+s.warn+'</div>':'');
+ d.innerHTML='<div class="num">'+s.num+'</div><h3>'+s.name+'</h3><p>'+s.desc+'</p><div class="mini">Mi stack en esta etapa: <b>'+names+'</b><br>Coste aprox.: <b>'+eur(cost)+'/mes</b> · toca para aplicar</div>'+(s.note?'<p style="margin-top:8px;font-size:13px;color:var(--mut)">'+s.note+'</p>':'')+(s.extra&&s.extra.length?'<div class="mini" style="margin-top:8px">Opcional si te falta: '+s.extra.map(function(id){return '<button class="fbtn" data-extra="'+id+'" style="margin:2px 2px 0 0">+ '+byId[id].name+'</button>';}).join('')+'</div>':'')+(s.warn?'<div class="warnbox">'+s.warn+'</div>':'');
+ d.querySelectorAll('[data-extra]').forEach(function(b){ b.onclick=function(ev){ ev.stopPropagation(); toggleStack(b.getAttribute('data-extra')); }; });
  d.onclick=function(){ applyStack(s.stack,'Stack de '+s.name+' aplicado'); };
  stageGrid.appendChild(d);
 });
@@ -520,7 +521,7 @@ function quizDone(){
  var cost=ids.reduce(function(a,id){return a+byId[id].monthly;},0);
  var r=document.getElementById('quizResult'); r.style.display='block';
  r.innerHTML='<h3 style="font-family:Anton;font-size:26px">TU ETAPA: '+stage.name.toUpperCase()+'</h3><p style="color:var(--mut);margin:8px 0">'+stage.desc+'</p>'
-  +'<p>Stack recomendado: <b>'+ids.map(function(id){return byId[id].name;}).join(' · ')+'</b></p>'
+  +'<p>Mi stack en tu etapa: <b>'+ids.map(function(id){return byId[id].name;}).join(' · ')+'</b></p>'
   +'<p style="margin-top:6px">Coste estimado: <b>'+eur(cost)+'/mes</b>'+(answers[4]==='omega'?' · incluí omega 3 porque comes poco pescado azul':'')+'</p>'
   +(stage.warn?'<div class="warnbox">'+stage.warn+'</div>':'')
   +'<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="quizApply">Aplicar este stack</button><button class="btn ghost" id="quizPreset">Ver presupuesto '+presetId+'</button></div>';
