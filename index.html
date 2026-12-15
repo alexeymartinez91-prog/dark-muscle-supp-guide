@@ -628,15 +628,10 @@ document.getElementById('faqBox').innerHTML=FAQS.map(function(f){return '<detail
 /* ---------- Ofertas ---------- */
 (function(){
  var offers=PRODUCTS.filter(function(p){return p.stock&&p.was&&p.was>p.price;}).sort(function(a,b){return (1-b.price/b.was)-(1-a.price/a.was);});
- if(!offers.length && !PROMO.code) return;
+ if(!offers.length) return;
  document.getElementById('ofertas').style.display='block';
  document.getElementById('navOffers').style.display='';
  var g=document.getElementById('offersGrid');
- if(PROMO.code){
-  var pd=document.createElement('div'); pd.className='card'; pd.style.gridColumn='1/-1'; pd.style.borderColor='var(--red)';
-  pd.innerHTML='<div class="badges"><span class="badge" style="background:var(--red);color:#fff;border-color:var(--red)">Promo Zumub</span></div><h3 style="margin:8px 0 4px">Cupón '+PROMO.code+'</h3><p style="color:var(--mut);font-size:14px">'+PROMO.text+(PROMO.until?' · Hasta el '+PROMO.until.split('-').reverse().join('/'):'')+'</p>';
-  g.appendChild(pd);
- }
  offers.forEach(function(p){
   var d=document.createElement('div'); d.className='card';
   d.innerHTML='<div class="badges"><span class="badge" style="background:var(--red);color:#fff;border-color:var(--red)">-'+Math.round((1-p.price/p.was)*100)+'%</span><span class="badge">'+p.cat+'</span></div>'
